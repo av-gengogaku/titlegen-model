@@ -1,0 +1,24 @@
+AVタイトル生成モデル
+
+Gemma 4 E2B IT
+Base model by Google
+https://huggingface.co/google/gemma-4-E2B-it
+The base model is distributed under the Apache License, Version 2.0.
+This derivative fine-tunes the base model with LoRA on Japanese title
+metadata, merges the LoRA weights, converts the text model to GGUF, and
+quantizes it to Q4_K_M. See LICENSE-APACHE-2.0.txt.
+
+llama.cpp b13024
+Copyright (c) 2023-2026 The ggml authors
+https://github.com/ggml-org/llama.cpp/releases/tag/b13024
+The Windows CPU runtime is distributed under the MIT License. The license
+is included in the runtime archive and as LICENSE-llama.cpp-MIT.txt.
+
+LLVM OpenMP
+The runtime includes libomp.dll. The Apache License 2.0 with LLVM
+exceptions is included in the runtime archive and as LICENSE-LLVM-OpenMP.txt.
+
+Training data
+The training corpus drew on title strings (work metadata) of commercially
+released Japanese adult videos collected via the FANZA/DMM API for linguistic
+research. The release contains model weights and software for text inference.

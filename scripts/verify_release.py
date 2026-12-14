@@ -105,8 +105,9 @@ def verify_server(executable, model, directory):
 
 def verify_release(assets, directory):
     manifest = json.loads((assets / "manifest.json").read_text(encoding="utf-8"))
-    if shutil.disk_usage(directory).free < manifest["required_free_bytes"]:
-        raise RuntimeError("Insufficient free space for verification")
+    join_and_extract_bytes = manifest["total_size"] + manifest["runtime"]["unpacked_size"]
+    if shutil.disk_usage(directory).free < join_and_extract_bytes:
+        raise RuntimeError("Insufficient free space to join the model and extract the runtime")
     model = directory / manifest["file_name"]
     with model.open("xb") as joined:
         for part in manifest["parts"]:
@@ -135,10 +136,10 @@ def main():
         parser.error("--repo is required with --release-id")
     with tempfile.TemporaryDirectory(prefix="titlegen-release-") as temporary:
         directory = Path(temporary)
-        if shutil.disk_usage(directory).free < 8 * 1024**3:
-            raise RuntimeError("At least 8 GiB of free disk space is required")
         assets = args.assets
         if assets is None:
+            if shutil.disk_usage(directory).free < 8 * 1024**3:
+                raise RuntimeError("At least 8 GiB of free disk space is required")
             assets = directory / "downloads"
             assets.mkdir()
             download_release(args.repo, args.release_id, assets)
